@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.3.final using JasperReports Library version 6.21.3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="laporan_project" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="a63e9b11-a8cf-4b7b-9993-9c88219c0b05">
+	<parameter name="projectId" class="java.lang.Integer"/>
+	<parameter name="projectName" class="java.lang.String"/>
+	<parameter name="projectDesc" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[SELECT t.id AS task_id, t.title AS task_title, t.description AS task_desc, t.deadline AS task_deadline, t.status AS task_status, m.name AS member_name FROM tasks t JOIN members m ON t.assigned_member_id = m.id WHERE t.project_id = $P{projectId} ORDER BY t.deadline ASC]]>
+	</queryString>
+	<field name="task_id" class="java.lang.Integer"/>
+	<field name="task_title" class="java.lang.String"/>
+	<field name="task_desc" class="java.lang.String"/>
+	<field name="task_deadline" class="java.sql.Date"/>
+	<field name="task_status" class="java.lang.String"/>
+	<field name="member_name" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="120" splitType="Stretch">
+			<rectangle>
+				<reportElement x="0" y="0" width="555" height="110" backcolor="#34495E" uuid="6d1cb89a-0e9f-431e-bf2d-88f5a2b0051e"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="20" y="15" width="350" height="35" forecolor="#FFFFFF" uuid="e61cd89a-0e9f-431e-bf2d-88f5a2b0051f"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="22" isBold="true"/>
+				</textElement>
+				<text><![CDATA[LAPORAN PROGRES PROYEK]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="20" y="50" width="510" height="25" forecolor="#ECF0F1" uuid="88e5d0da-1c25-4c07-b3ea-88f5a2b00520"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{projectName}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="20" y="75" width="510" height="30" forecolor="#BDC3C7" uuid="88e5d0da-1c25-4c07-b3ea-88f5a2b00521"/>
+				<textElement verticalAlignment="Top">
+					<font fontName="SansSerif" size="10" isItalic="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{projectDesc}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="30" splitType="Stretch">
+			<rectangle>
+				<reportElement x="0" y="0" width="555" height="30" backcolor="#2C3E50" uuid="7d1cb89a-0e9f-431e-bf2d-88f5a2b00522"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="5" y="0" width="45" height="30" forecolor="#FFFFFF" uuid="e61cd89a-0e9f-431e-bf2d-88f5a2b00523"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ID]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="55" y="0" width="165" height="30" forecolor="#FFFFFF" uuid="e61cd89a-0e9f-431e-bf2d-88f5a2b00524"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Judul Tugas]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="225" y="0" width="130" height="30" forecolor="#FFFFFF" uuid="e61cd89a-0e9f-431e-bf2d-88f5a2b00525"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Penerima Tugas]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="360" y="0" width="100" height="30" forecolor="#FFFFFF" uuid="e61cd89a-0e9f-431e-bf2d-88f5a2b00526"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Tenggat Waktu]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="465" y="0" width="85" height="30" forecolor="#FFFFFF" uuid="e61cd89a-0e9f-431e-bf2d-88f5a2b00527"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Status]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="35" splitType="Stretch">
+			<rectangle>
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="555" height="35" backcolor="#FFFFFF" uuid="881cb89a-0e9f-431e-bf2d-88f5a2b00528"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineColor="#BDC3C7"/>
+				</graphicElement>
+			</rectangle>
+			<textField>
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="5" y="5" width="45" height="25" uuid="55e5d0da-1c25-4c07-b3ea-88f5a2b00529"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{task_id}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="55" y="5" width="165" height="25" uuid="55e5d0da-1c25-4c07-b3ea-88f5a2b00530"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{task_title}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="225" y="5" width="130" height="25" uuid="55e5d0da-1c25-4c07-b3ea-88f5a2b00531"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{member_name}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd MMM yyyy">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="360" y="5" width="100" height="25" uuid="55e5d0da-1c25-4c07-b3ea-88f5a2b00532"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{task_deadline}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="465" y="5" width="85" height="25" uuid="55e5d0da-1c25-4c07-b3ea-88f5a2b00533"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{task_status}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="30" splitType="Stretch">
+			<textField>
+				<reportElement x="350" y="5" width="185" height="20" uuid="77e5d0da-1c25-4c07-b3ea-88f5a2b00534"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Halaman " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy HH:mm">
+				<reportElement x="20" y="5" width="180" height="20" uuid="77e5d0da-1c25-4c07-b3ea-88f5a2b00535"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="60" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="20" width="555" height="30" forecolor="#7F8C8D" uuid="e61cd89a-0e9f-431e-bf2d-88f5a2b00536"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isItalic="true"/>
+				</textElement>
+				<text><![CDATA[Laporan ini dihasilkan secara otomatis oleh Sistem Manajemen Proyek Kelompok.]]></text>
+			</staticText>
+		</band>
+	</summary>
+</jasperReport>
