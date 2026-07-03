@@ -66,16 +66,20 @@ public class Project {
 
     // Tugas Jesita Aprimesti untuk mengimplementasikan logika metode ini
     public void addMember(Member member) {
-        // TODO: Implementasi logika addMember oleh Jesita Aprimesti
-        System.out.println("Tugas Jesita Aprimesti: Implementasikan addMember() di kelas Project.");
+        if (member != null) {
+            members.add(member);
+            System.out.println("Member berhasil ditambahkan.");
+        }
     }
 
     // Tugas Jesita Aprimesti untuk mengimplementasikan logika metode ini
     public void addTask(Task task) {
-        // TODO: Implementasi logika addTask oleh Jesita Aprimesti
-        System.out.println("Tugas Jesita Aprimesti: Implementasikan addTask() di kelas Project.");
+        if (task != null) {
+            tasks.add(task);
+            System.out.println("Task berhasil ditambahkan.");
+        }
     }
-
+    
     @Override
     public String toString() {
         return "Project{id=" + id + ", name='" + name + "', description='" + description + "'}";

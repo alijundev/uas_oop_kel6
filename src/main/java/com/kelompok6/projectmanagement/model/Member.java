@@ -56,8 +56,12 @@ public class Member {
 
     // Tugas Jesita Aprimesti untuk mengimplementasikan logika metode ini
     public void updateInfo(String name, String role) {
-        // TODO: Implementasi logika updateInfo oleh Jesita Aprimesti
-        System.out.println("Tugas Jesita Aprimesti: Implementasikan updateInfo() di kelas Member.");
+        if (name != null && !name.trim().isEmpty()) {
+            this.name = name;
+        }
+        if (role != null && !role.trim().isEmpty()) {
+            this.role = role;
+        }
     }
 
     @Override
