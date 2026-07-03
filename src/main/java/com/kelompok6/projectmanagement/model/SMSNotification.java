@@ -8,11 +8,8 @@ public class SMSNotification extends Notification {
         super(message, task);
     }
 
-    // Tugas Sulfikar untuk mengimplementasikan logika pengiriman notifikasi SMS ini
     @Override
     public void sendReminder() {
-        // TODO[x]: Implementasi logika sendReminder SMS oleh Sulfikar
-        // System.out.println("Tugas Sulfikar: Implementasikan sendReminder() SMSNotification.");
         System.out.println("\n----------------------------------------------------");
         System.out.println("💬 [NOTIFIKASI SMS]");
         System.out.println("Penerima ID Member : " + this.task.getAssignedMemberId());

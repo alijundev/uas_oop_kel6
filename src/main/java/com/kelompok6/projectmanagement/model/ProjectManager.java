@@ -21,7 +21,6 @@ public class ProjectManager {
         this.projects = projects;
     }
 
-    // Tugas Muhammad Zahran untuk mengimplementasikan logika metode ini
     public void createProject(String name, String description) {
         Project newProject = new Project(name, description);
         this.projects.add(newProject);
@@ -29,7 +28,6 @@ public class ProjectManager {
     
     }
 
-    // Tugas Muhammad Zahran untuk mengimplementasikan logika metode ini
     public void assignTask(Project project, Task task, Member member) {
         if (project != null && task != null && member != null) {
         // Set id penerima di task

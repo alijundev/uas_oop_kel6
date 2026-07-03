@@ -16,7 +16,6 @@ public class Main {
         } catch (Exception e) {
             System.out.println("[WARNING] Koneksi database gagal! Periksa status Docker MySQL Anda.");
             System.out.println("Error: " + e.getMessage());
-            System.out.println("Pastikan container mysql berjalan di port 3307.");
             return;
         }
 

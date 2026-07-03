@@ -89,10 +89,7 @@ public class Task {
         this.status = status;
     }
 
-    // Tugas Sulfikar untuk mengimplementasikan logika metode ini
     public void updateStatus(String newStatus) {
-        // TODO[x]: Implementasi logika updateStatus oleh Sulfikar
-        // System.out.println("Tugas Sulfikar: Implementasikan updateStatus() di kelas Task.");
         if (newStatus.equals("TODO") || newStatus.equals("IN_PROGRESS") || newStatus.equals("DONE")) {
             this.status = newStatus;
             System.out.println("[INFO] Status tugas '" + this.title + "' diubah menjadi: " + newStatus);

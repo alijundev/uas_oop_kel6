@@ -8,11 +8,8 @@ public class EmailNotification extends Notification {
         super(message, task);
     }
 
-    // Tugas Sulfikar untuk mengimplementasikan logika pengiriman notifikasi email ini
     @Override
     public void sendReminder() {
-        // TODO[x]: Implementasi logika sendReminder Email oleh Sulfikar
-        // System.out.println("Tugas Sulfikar: Implementasikan sendReminder() EmailNotification.");
         System.out.println("\n----------------------------------------------------");
         System.out.println("📬 [NOTIFIKASI EMAIL]");
         System.out.println("Kepada ID Member   : " + this.task.getAssignedMemberId());
